@@ -8,7 +8,7 @@ jobs:
   build_node:
     resource_class: medium
     docker:
-      - image: cimg/node:lts@sha256:0a67b6fa151ceac233d469a5915ca75a4a1c9e3854502ed7cc236f18c3a4f5c3
+      - image: cimg/node:lts@sha256:1530b603ed546e61bc7e7f892a32c8fd67a34cde7067bb088442e072d0728077
     steps:
       - checkout
       - run:
@@ -27,7 +27,7 @@ jobs:
   test_go:
     resource_class: medium
     docker:
-      - image: cimg/go:1.26.2@sha256:6a7ffeeed99ed9e0d9e8f88f653207abb49781eea2055d61cbdce1a4c77c52ca
+      - image: cimg/go:1.27.4@sha256:2d2d629e6e5a8f18924e1b6cd9d44312a9d3bc1a6cdb71dfec6927b6bb5db0fb
     steps:
       - checkout
       - attach_workspace:
@@ -42,7 +42,7 @@ jobs:
   build_go:
     resource_class: large
     docker:
-      - image: cimg/go:1.26.2@sha256:6a7ffeeed99ed9e0d9e8f88f653207abb49781eea2055d61cbdce1a4c77c52ca
+      - image: cimg/go:1.27.4@sha256:2d2d629e6e5a8f18924e1b6cd9d44312a9d3bc1a6cdb71dfec6927b6bb5db0fb
     steps:
       - checkout
       - attach_workspace:
@@ -68,7 +68,7 @@ jobs:
   publish_gh:
     resource_class: small
     docker:
-      - image: cimg/go:1.26.2@sha256:6a7ffeeed99ed9e0d9e8f88f653207abb49781eea2055d61cbdce1a4c77c52ca
+      - image: cimg/go:1.27.4@sha256:2d2d629e6e5a8f18924e1b6cd9d44312a9d3bc1a6cdb71dfec6927b6bb5db0fb
     steps:
       - attach_workspace:
           at: .
@@ -80,7 +80,7 @@ jobs:
   build_docker:
     resource_class: small
     docker:
-      - image: cimg/base:2026.04@sha256:c7693014a5fe7f5c95ac54590b54e2b183995241e082eb20377761916477a3e4
+      - image: cimg/base:2026.11@sha256:4e57f523172e8f5bbf9cb57393b80c964ac0e6c75ee70ebd8c980d11bb503c01
     steps:
       - checkout
       - setup_remote_docker
@@ -96,7 +96,7 @@ jobs:
   publish_docker:
     resource_class: small
     docker:
-      - image: cimg/base:2026.04@sha256:c7693014a5fe7f5c95ac54590b54e2b183995241e082eb20377761916477a3e4
+      - image: cimg/base:2026.11@sha256:4e57f523172e8f5bbf9cb57393b80c964ac0e6c75ee70ebd8c980d11bb503c01
     steps:
       - checkout
       - setup_remote_docker
