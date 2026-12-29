@@ -22,6 +22,10 @@ func (e *Engine) performContinueAction(action *ContinueAction) {
 	case ContinueAction_FREE_KICK:
 		e.Enqueue(createCommandChange(state.NewCommand(state.Command_DIRECT, *action.ForTeam)))
 	case ContinueAction_NEXT_COMMAND:
+		if e.currentState.NextCommand == nil {
+			logWillNotContinue("No next command is scheduled")
+			break
+		}
 		e.Enqueue(createCommandChange(e.currentState.NextCommand))
 	case ContinueAction_BALL_PLACEMENT_START:
 		if action.ForTeam.Known() {
