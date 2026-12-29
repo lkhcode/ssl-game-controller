@@ -373,6 +373,11 @@ func (e *Engine) processChangeList(changes []*statemachine.Change) {
 func (e *Engine) processChange(change *statemachine.Change) (newChanges []*statemachine.Change) {
 	e.mutex.Lock()
 	defer e.mutex.Unlock()
+	if newCommand := change.GetNewCommandChange(); newCommand != nil &&
+		(newCommand.Command == nil || newCommand.Command.Type == nil) {
+		log.Printf("Ignoring new command change without a command type")
+		return
+	}
 
 	if change.GetAddGameEventChange() != nil {
 		change.GetAddGameEventChange().GameEvent = e.processGameEvent(change.GetAddGameEventChange().GameEvent)

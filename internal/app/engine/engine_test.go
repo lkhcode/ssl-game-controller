@@ -52,3 +52,28 @@ func Test_Engine(t *testing.T) {
 		t.Error("Entries differ: ", diffs)
 	}
 }
+
+func TestNextCommandContinueWithoutScheduledCommand(t *testing.T) {
+	engine := &Engine{
+		changeQueue:  make(chan *statemachine.Change, 1),
+		currentState: state.NewState(),
+	}
+	engine.currentState.NextCommand = nil
+	actionType := ContinueAction_NEXT_COMMAND
+	engine.performContinueAction(&ContinueAction{Type: &actionType})
+	if len(engine.changeQueue) != 0 {
+		t.Fatal("NEXT_COMMAND without a scheduled command must not enqueue an empty command")
+	}
+}
+
+func TestRejectEmptyNewCommand(t *testing.T) {
+	engine := &Engine{}
+	change := &statemachine.Change{
+		Change: &statemachine.Change_NewCommandChange{
+			NewCommandChange: &statemachine.Change_NewCommand{},
+		},
+	}
+	if changes := engine.processChange(change); len(changes) != 0 {
+		t.Fatal("malformed command change must be ignored")
+	}
+}
